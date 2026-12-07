@@ -239,6 +239,21 @@ task downloadBootstraps() {
         } else {
             throw new GradleException("Unsupported EXELYN_PACKAGE_VARIANT \"" + packageVariant + "\"")
         }
+
+        // .incbin inputs are not tracked by the native build, so re-touch the assembly source
+        // whenever an archive changes to force the zip bytes to be embedded again.
+        def assembly = file("src/main/cpp/exelyn-bootstrap-zip.S")
+        def newestZip = fileTree("src/main/cpp") { include "bootstrap-*.zip" }.files.collect { it.lastModified() }.max() ?: 0L
+        if (newestZip > assembly.lastModified()) {
+            assembly.setLastModified(newestZip + 1000L)
+            logger.quiet("Touched " + assembly.name + " to re-embed changed bootstrap archives.")
+        }
+    }
+}
+
+tasks.configureEach { task ->
+    if (task.name.startsWith("buildCMake") || task.name.startsWith("configureCMake")) {
+        task.dependsOn(downloadBootstraps)
     }
 }
 
