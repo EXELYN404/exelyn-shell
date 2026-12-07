@@ -1,0 +1,18 @@
+<PreferenceScreen xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <Preference
+        app:title="@string/exelyn_debugging_preferences_title"
+        app:summary="@string/exelyn_debugging_preferences_summary"
+        app:fragment="com.exelyn.shell.app.fragments.settings.exelyn.DebuggingPreferencesFragment"/>
+
+    <Preference
+        app:title="@string/exelyn_terminal_io_preferences_title"
+        app:summary="@string/exelyn_terminal_io_preferences_summary"
+        app:fragment="com.exelyn.shell.app.fragments.settings.exelyn.TerminalIOPreferencesFragment"/>
+
+    <Preference
+        app:title="@string/exelyn_terminal_view_preferences_title"
+        app:summary="@string/exelyn_terminal_view_preferences_summary"
+        app:fragment="com.exelyn.shell.app.fragments.settings.exelyn.TerminalViewPreferencesFragment"/>
+
+</PreferenceScreen>

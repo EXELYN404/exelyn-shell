@@ -1,0 +1,49 @@
+<PreferenceScreen xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <Preference
+        app:key="exelyn"
+        app:title="@string/exelyn_preferences_title"
+        app:summary="@string/exelyn_preferences_summary"
+        app:fragment="com.exelyn.shell.app.fragments.settings.ExelynPreferencesFragment"/>
+
+    <Preference
+        app:key="exelyn_api"
+        app:title="@string/exelyn_api_preferences_title"
+        app:summary="@string/exelyn_api_preferences_summary"
+        app:isPreferenceVisible="false"
+        app:fragment="com.exelyn.shell.app.fragments.settings.ExelynAPIPreferencesFragment"/>
+
+    <Preference
+        app:key="exelyn_float"
+        app:title="@string/exelyn_float_preferences_title"
+        app:summary="@string/exelyn_float_preferences_summary"
+        app:isPreferenceVisible="false"
+        app:fragment="com.exelyn.shell.app.fragments.settings.ExelynFloatPreferencesFragment"/>
+
+    <Preference
+        app:key="exelyn_tasker"
+        app:title="@string/exelyn_tasker_preferences_title"
+        app:summary="@string/exelyn_tasker_preferences_summary"
+        app:isPreferenceVisible="false"
+        app:fragment="com.exelyn.shell.app.fragments.settings.ExelynTaskerPreferencesFragment"/>
+
+    <Preference
+        app:key="exelyn_widget"
+        app:title="@string/exelyn_widget_preferences_title"
+        app:summary="@string/exelyn_widget_preferences_summary"
+        app:isPreferenceVisible="false"
+        app:fragment="com.exelyn.shell.app.fragments.settings.ExelynWidgetPreferencesFragment"/>
+
+    <Preference
+        app:key="about"
+        app:title="@string/about_preference_title"
+        app:persistent="false"/>
+    <!-- app:layout="@layout/preference_markdown_text" -->
+
+    <Preference
+        app:key="donate"
+        app:title="@string/donate_preference_title"
+        app:persistent="false"
+        app:isPreferenceVisible="false"/>
+
+</PreferenceScreen>

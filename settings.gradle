@@ -1,0 +1,1 @@
+include ':exelyn-shell', ':exelyn-shared', ':terminal-emulator', ':terminal-view'
