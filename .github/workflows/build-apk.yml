@@ -36,18 +36,17 @@ jobs:
 
       - name: Download bootstrap archives
         env:
-          BOOTSTRAP_BASE_URL: ${{ vars.EXELYN_BOOTSTRAP_BASE_URL }}
+          BOOTSTRAP_BASE_URL: ${{ vars.EXELYN_BOOTSTRAP_BASE_URL || format('https://github.com/{0}/releases/download/bootstrap-v1', github.repository) }}
         run: |
           set -euo pipefail
           base="${BOOTSTRAP_BASE_URL%/}"
           if [ -z "$base" ]; then
-            echo "::error::Repository variable EXELYN_BOOTSTRAP_BASE_URL is not set."
+            echo "::error::No bootstrap base URL configured."
             exit 1
           fi
-          version="2026.02.12-r1%2Bapt.android-7"
           for arch in aarch64 arm; do
             curl -fL --retry 3 --retry-delay 5 \
-              "$base/bootstrap-$version/bootstrap-$arch.zip" \
+              "$base/bootstrap-$arch.zip" \
               -o "exelyn-shell/src/main/cpp/bootstrap-$arch.zip"
           done
           ls -lh exelyn-shell/src/main/cpp/bootstrap-*.zip

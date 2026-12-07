@@ -14,13 +14,13 @@ with 2 GB of RAM.
 
 ## Building
 
-The app embeds a bootstrap archive per ABI. The archives are not stored in this
-repository, so either place `bootstrap-aarch64.zip` and `bootstrap-arm.zip` inside
-`exelyn-shell/src/main/cpp/` or point `EXELYN_BOOTSTRAP_BASE_URL` at the release
-base URL that hosts them.
+The app embeds a bootstrap archive per ABI. The archives are published as assets of
+the `bootstrap-v1` release, not committed to git. Place `bootstrap-aarch64.zip` and
+`bootstrap-arm.zip` inside `exelyn-shell/src/main/cpp/`, or point
+`EXELYN_BOOTSTRAP_BASE_URL` at the release base URL that hosts them.
 
 ```bash
-EXELYN_BOOTSTRAP_BASE_URL="https://example.com/releases/download" ./gradlew assembleDebug
+EXELYN_BOOTSTRAP_BASE_URL="https://github.com/EXELYN404/exelyn-shell/releases/download/bootstrap-v1" ./gradlew assembleDebug
 ```
 
 The APK is written to `exelyn-shell/build/outputs/apk/debug/`.
@@ -28,9 +28,9 @@ The APK is written to `exelyn-shell/build/outputs/apk/debug/`.
 ## Continuous integration
 
 `.github/workflows/build-apk.yml` builds the debug APK on every push and publishes it
-as the `Exelyn-Shell-APK` workflow artifact. It reads the bootstrap base URL from the
-repository variable `EXELYN_BOOTSTRAP_BASE_URL`; set that variable before running the
-workflow.
+as the `Exelyn-Shell-APK` workflow artifact. The build downloads the two bootstrap
+archives from the repository's `bootstrap-v1` release; override the download base URL
+with the repository variable `EXELYN_BOOTSTRAP_BASE_URL` if you mirror them elsewhere.
 
 ## License
 

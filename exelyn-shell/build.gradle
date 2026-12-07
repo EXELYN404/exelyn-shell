@@ -197,7 +197,7 @@ def downloadBootstrap(String arch, String expectedChecksum, String version) {
         throw new GradleException("Bootstrap archive bootstrap-" + arch + ".zip is missing. " +
             "Place it in src/main/cpp/ or set EXELYN_BOOTSTRAP_BASE_URL to the archive base URL.")
     }
-    def remoteUrl = bootstrapBaseUrl + "/bootstrap-" + version + "/bootstrap-" + arch + ".zip"
+    def remoteUrl = bootstrapBaseUrl + "/bootstrap-" + arch + ".zip"
     logger.quiet("Downloading " + remoteUrl + " ...")
 
     file.parentFile.mkdirs()
