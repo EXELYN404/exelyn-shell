@@ -36,7 +36,7 @@ creates two stable aliases in the app data directory:
 - `home` -> `files/home`
 
 The app also hosts its `am` socket at `/data/data/com.exelyn.shell/files/am.sock`, so
-the bundled `termux-am` client connects to it. The MOTD and the login hook are rebranded.
+the bundled `am` client connects to it. The MOTD and the login hook are rebranded.
 
 ### Package manager limitation
 
