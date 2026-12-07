@@ -103,10 +103,11 @@ build_source() {
       armv7a*|arm-*) src="armv7a-linux-androideabi21-clang" ;;
       x86_64*) src="x86_64-linux-android21-clang" ;;
     esac
-    ln -sf "$toolchain/$src" "$work/toolchain-bin/$cc-clang"
-    ln -sf "$toolchain/${src}++" "$work/toolchain-bin/$cc-clang++"
-    ln -sf "$toolchain/llvm-ar" "$work/toolchain-bin/$cc-ar"
-    ln -sf "$toolchain/llvm-ranlib" "$work/toolchain-bin/$cc-ranlib"
+    for pair in "$cc-clang:$src" "$cc-clang++:${src}++" "$cc-ar:llvm-ar" "$cc-ranlib:llvm-ranlib"; do
+      name="${pair%%:*}"; target="${pair#*:}"
+      printf '#!/bin/sh\nexec "%s" "$@"\n' "$toolchain/$target" > "$work/toolchain-bin/$name"
+      chmod +x "$work/toolchain-bin/$name"
+    done
   done
   export PATH="$work/toolchain-bin:$toolchain:$PATH"
 

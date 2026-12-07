@@ -12,6 +12,7 @@
     ]>
 
 <resources>
+    <string name="app_name">Exelyn Shell</string>
 
     <string name="application_name">&EXELYN_APP_NAME;</string>
     <string name="shared_user_label">&EXELYN_APP_NAME; user</string>
