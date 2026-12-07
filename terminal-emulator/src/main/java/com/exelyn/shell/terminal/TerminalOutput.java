@@ -29,4 +29,7 @@ public abstract class TerminalOutput {
 
     public abstract void onColorsChanged();
 
+    /** Notify the terminal client about OSC 133/633 shell-integration markers. */
+    public void onShellIntegration(int oscType, String payload) {}
+
 }
