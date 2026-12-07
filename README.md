@@ -15,12 +15,12 @@ with 2 GB of RAM.
 ## Building
 
 The app embeds a bootstrap archive per ABI. The archives are published as assets of
-the `bootstrap-v3` release, not committed to git. Place `bootstrap-aarch64.zip` and
+the `bootstrap-v4` release, not committed to git. Place `bootstrap-aarch64.zip` and
 `bootstrap-arm.zip` inside `exelyn-shell/src/main/cpp/`, or point
 `EXELYN_BOOTSTRAP_BASE_URL` at the release base URL that hosts them.
 
 ```bash
-EXELYN_BOOTSTRAP_BASE_URL="https://github.com/EXELYN404/exelyn-shell/releases/download/bootstrap-v3" ./gradlew assembleDebug
+EXELYN_BOOTSTRAP_BASE_URL="https://github.com/EXELYN404/exelyn-shell/releases/download/bootstrap-v4" ./gradlew assembleDebug
 ```
 
 The APK is written to `exelyn-shell/build/outputs/apk/debug/`.
@@ -28,7 +28,7 @@ The APK is written to `exelyn-shell/build/outputs/apk/debug/`.
 ## How the bundled userland runs at the new package path
 
 The prebuilt userland archives were compiled for a different application prefix. The
-`bootstrap-v3` assets re-point every embedded absolute path to
+`bootstrap-v4` assets re-point every embedded absolute path to
 `/data/data/com.exelyn.shell` with length-preserving byte patches, and the installer
 creates two stable aliases in the app data directory:
 
@@ -60,7 +60,7 @@ working; the app itself, the prompt, the MOTD and every path are Exelyn Shell.
 
 `.github/workflows/build-apk.yml` builds the debug APK on every push and publishes it
 as the `Exelyn-Shell-APK` workflow artifact. The build downloads the two bootstrap
-archives from the repository's `bootstrap-v3` release; override the download base URL
+archives from the repository's `bootstrap-v4` release; override the download base URL
 with the repository variable `EXELYN_BOOTSTRAP_BASE_URL` if you mirror them elsewhere.
 
 ## License
