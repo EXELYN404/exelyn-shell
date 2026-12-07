@@ -18,6 +18,9 @@ public interface TerminalSessionClient {
 
     void onCopyTextToClipboard(@NonNull TerminalSession session, String text);
 
+    /** Called for OSC 133 / OSC 633 shell-integration markers (prompt/command boundaries). */
+    default void onShellIntegration(@NonNull TerminalSession session, int oscType, @NonNull String payload) {}
+
     void onPasteTextFromClipboard(@Nullable TerminalSession session);
 
     void onBell(@NonNull TerminalSession session);

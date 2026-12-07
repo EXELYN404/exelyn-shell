@@ -1,0 +1,45 @@
+name: Build Flyline for Android
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "scripts/build_flyline_android.sh"
+      - ".github/workflows/build-flyline.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Cargo build (aarch64, armv7, x86_64)
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v4
+
+      - name: Install NDK
+        run: sdkmanager --install "ndk;29.0.14206865"
+
+      - name: Set up Rust targets
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android,armv7-linux-androideabi,x86_64-linux-android
+
+      - name: Build libflyline.so from source
+        run: |
+          export ANDROID_NDK_HOME="$ANDROID_SDK_ROOT/ndk/29.0.14206865"
+          bash scripts/build_flyline_android.sh --from-source --ndk "$ANDROID_NDK_HOME"
+
+      - name: Upload Flyline libraries
+        uses: actions/upload-artifact@v4
+        with:
+          name: flyline-android-libs
+          path: out/flyline/**/libflyline.so
+          if-no-files-found: error
+          retention-days: 30

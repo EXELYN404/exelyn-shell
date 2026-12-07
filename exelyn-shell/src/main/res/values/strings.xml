@@ -235,4 +235,5 @@
     <!-- Donate Preference -->
     <string name="donate_preference_title">Donate</string>
 
+    <string name="exelyn_drawer_subtitle">Terminal workspace</string>
 </resources>

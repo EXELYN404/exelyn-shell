@@ -20,4 +20,22 @@
 
     <color name="blue_link_light">#0969DA</color>
     <color name="blue_link_dark">#58A6FF</color>
+
+    <!-- Exelyn Shell modern dark palette (Catppuccin Mocha / Tokyo Night inspired). -->
+    <color name="exelyn_bg">#0F111A</color>
+    <color name="exelyn_surface">#181825</color>
+    <color name="exelyn_surface_alt">#1E1E2E</color>
+    <color name="exelyn_surface_elevated">#24273A</color>
+    <color name="exelyn_border">#313244</color>
+    <color name="exelyn_text">#CDD6F4</color>
+    <color name="exelyn_text_muted">#A6ADC8</color>
+    <color name="exelyn_accent">#89DCEB</color>
+    <color name="exelyn_accent_alt">#CBA6F7</color>
+    <color name="exelyn_green">#A6E3A1</color>
+    <color name="exelyn_yellow">#F9E2AF</color>
+    <color name="exelyn_red">#F38BA8</color>
+    <color name="exelyn_blue">#89B4FA</color>
+    <color name="exelyn_selection">#33467C</color>
+    <color name="exelyn_cursor">#89DCEB</color>
+    <color name="exelyn_ripple">#3389DCEB</color>
 </resources>

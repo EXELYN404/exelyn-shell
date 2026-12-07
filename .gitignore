@@ -40,3 +40,4 @@ Thumbs.db
 
 # Agent workspace state
 .openhands/
+out/

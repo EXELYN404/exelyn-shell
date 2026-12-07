@@ -274,6 +274,10 @@ public final class TerminalSession extends TerminalOutput {
         mClient.onCopyTextToClipboard(this, text);
     }
 
+    public void onShellIntegration(int oscType, String payload) {
+        mClient.onShellIntegration(this, oscType, payload);
+    }
+
     @Override
     public void onPasteTextFromClipboard() {
         mClient.onPasteTextFromClipboard(this);

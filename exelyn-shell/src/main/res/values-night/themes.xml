@@ -1,41 +1,69 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!--
-     https://material.io/develop/android/theming/dark
-    -->
+    <!-- Exelyn Shell: always-on modern dark theme (Deep Slate / Catppuccin Mocha). -->
 
-    <!-- ExelynActivity DayNight NoActionBar theme. -->
-    <!-- See https://developer.android.com/training/material/theme.html for how to customize the Material theme. -->
-    <!-- NOTE: Cannot use "Light." since it hides the terminal scrollbar on the default black background. -->
+    <style name="Theme.ExelynApp.Light.DarkActionBar" parent="Theme.BaseActivity.Light.DarkActionBar">
+        <item name="colorPrimary">@color/exelyn_surface_elevated</item>
+        <item name="colorPrimaryVariant">@color/exelyn_surface</item>
+        <item name="colorOnPrimary">@color/exelyn_text</item>
+        <item name="colorSecondary">@color/exelyn_accent</item>
+        <item name="colorSecondaryVariant">@color/exelyn_accent_alt</item>
+        <item name="colorOnSecondary">@color/exelyn_bg</item>
+        <item name="colorSurface">@color/exelyn_surface</item>
+        <item name="colorOnSurface">@color/exelyn_text</item>
+        <item name="colorAccent">@color/exelyn_accent</item>
+        <item name="colorError">@color/exelyn_red</item>
+        <item name="android:colorBackground">@color/exelyn_bg</item>
+        <item name="android:windowBackground">@color/exelyn_bg</item>
+        <item name="android:textColorPrimary">@color/exelyn_text</item>
+        <item name="android:textColorSecondary">@color/exelyn_text_muted</item>
+        <item name="android:statusBarColor">@color/exelyn_bg</item>
+        <item name="android:navigationBarColor">@color/exelyn_bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="alertDialogTheme">@style/ThemeOverlay.ExelynDialog</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.ExelynDialog</item>
+    </style>
+
+    <style name="Theme.ExelynApp.Light.NoActionBar" parent="Theme.ExelynApp.Light.DarkActionBar">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+    </style>
+
+    <style name="Theme.ExelynApp.DayNight.DarkActionBar" parent="Theme.ExelynApp.Light.DarkActionBar"/>
+    <style name="Theme.ExelynApp.DayNight.NoActionBar" parent="Theme.ExelynApp.Light.NoActionBar"/>
+
     <style name="Theme.ExelynActivity.DayNight.NoActionBar" parent="Theme.ExelynApp.DayNight.NoActionBar">
-        <!-- Primary brand color. -->
-        <item name="colorPrimary">@color/black</item>
-        <item name="colorPrimaryVariant">@color/black</item>
-
-        <item name="android:windowBackground">@color/black</item>
+        <item name="android:windowBackground">@color/exelyn_bg</item>
         <item name="android:windowAnimationStyle">@null</item>
-
-        <!-- Avoid action mode toolbar pushing down terminal content when
-             selecting text on pre-6.0 (non-floating toolbar). -->
         <item name="android:windowActionModeOverlay">true</item>
-
-        <item name="android:windowTranslucentStatus">true</item>
-        <item name="android:windowTranslucentNavigation">true</item>
-
-        <!-- https://developer.android.com/training/tv/start/start.html#transition-color -->
+        <item name="android:windowTranslucentStatus">false</item>
+        <item name="android:windowTranslucentNavigation">false</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:statusBarColor">@color/exelyn_bg</item>
+        <item name="android:navigationBarColor">@color/exelyn_bg</item>
         <item name="android:windowAllowReturnTransitionOverlap">true</item>
         <item name="android:windowAllowEnterTransitionOverlap">true</item>
 
-        <!-- Left drawer. -->
         <item name="buttonBarButtonStyle">@style/ExelynActivity.Drawer.ButtonBarStyle.Dark</item>
-        <item name="exelynActivityDrawerBackground">@color/black</item>
-        <item name="exelynActivityDrawerImageTint">@color/white</item>
+        <item name="exelynActivityDrawerBackground">@color/exelyn_surface</item>
+        <item name="exelynActivityDrawerImageTint">@color/exelyn_accent</item>
 
-        <!-- Extra keys colors. -->
-        <item name="extraKeysButtonTextColor">@color/white</item>
-        <item name="extraKeysButtonActiveTextColor">@color/red_400</item>
-        <item name="extraKeysButtonBackgroundColor">@color/black</item>
-        <item name="extraKeysButtonActiveBackgroundColor">@color/grey_500</item>
+        <item name="extraKeysButtonTextColor">@color/exelyn_text</item>
+        <item name="extraKeysButtonActiveTextColor">@color/exelyn_bg</item>
+        <item name="extraKeysButtonBackgroundColor">@color/exelyn_surface_elevated</item>
+        <item name="extraKeysButtonActiveBackgroundColor">@color/exelyn_accent</item>
     </style>
 
+    <style name="ThemeOverlay.ExelynDialog" parent="ThemeOverlay.MaterialComponents.MaterialAlertDialog">
+        <item name="colorPrimary">@color/exelyn_surface_elevated</item>
+        <item name="colorPrimaryVariant">@color/exelyn_surface</item>
+        <item name="colorOnPrimary">@color/exelyn_text</item>
+        <item name="colorSurface">@color/exelyn_surface</item>
+        <item name="colorOnSurface">@color/exelyn_text</item>
+        <item name="colorAccent">@color/exelyn_accent</item>
+        <item name="colorError">@color/exelyn_red</item>
+        <item name="android:textColorPrimary">@color/exelyn_text</item>
+        <item name="android:textColorSecondary">@color/exelyn_text_muted</item>
+        <item name="android:windowBackground">@color/exelyn_surface</item>
+    </style>
 </resources>

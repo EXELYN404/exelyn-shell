@@ -230,8 +230,8 @@ task downloadBootstraps() {
         def packageVariant = project.ext.packageVariant
         if (packageVariant == "apt-android-7") {
             def version = "2026.02.12-r1" + "%2B" + "apt.android-7"
-            downloadBootstrap("aarch64", "fb2e183fce8b469d42da45ea27b7c78a899fa3b072c3869f071c21a4fabdbfe7", version)
-            downloadBootstrap("arm", "6bd8f40e7c0d39cb42744147c42be9894a40d7964c861753427978b7d6312e61", version)
+            downloadBootstrap("aarch64", "f384bc08bbed6effc176d14a5f669fd207e2bb329ceb333402589cc6fb17a982", version)
+            downloadBootstrap("arm", "cd0136905ae464affc4fc16f83a89bf2034fb0ddb220df35e184e9a6e0ceed08", version)
         } else if (packageVariant == "apt-android-5") {
             def version = "2022.04.28-r6" + "+" + packageVariant
             downloadBootstrap("aarch64", "913609d439415c828c5640be1b0561467e539cb1c7080662decaaca2fb4820e7", version)

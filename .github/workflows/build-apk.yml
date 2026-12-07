@@ -36,7 +36,7 @@ jobs:
 
       - name: Download bootstrap archives
         env:
-          BOOTSTRAP_BASE_URL: ${{ vars.EXELYN_BOOTSTRAP_BASE_URL || format('https://github.com/{0}/releases/download/bootstrap-v4', github.repository) }}
+          BOOTSTRAP_BASE_URL: ${{ vars.EXELYN_BOOTSTRAP_BASE_URL || format('https://github.com/{0}/releases/download/bootstrap-v5', github.repository) }}
         run: |
           set -euo pipefail
           base="${BOOTSTRAP_BASE_URL%/}"

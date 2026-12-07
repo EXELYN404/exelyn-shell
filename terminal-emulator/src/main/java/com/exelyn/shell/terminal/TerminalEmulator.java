@@ -2856,6 +2856,12 @@ public final class TerminalEmulator {
                     Logger.logError(mClient, LOG_TAG, "OSC Manipulate selection, invalid string '" + textParameter + "'");
                 }
                 break;
+            case 133: // FinalTerm/iTerm2 shell integration: prompt/command markers.
+            case 633: // VS Code shell integration: A/B/C/D and P/R markers.
+                // Consume the marker so it never reaches the screen. Clients can use the
+                // payload to track prompt and command boundaries (e.g. for status widgets).
+                mSession.onShellIntegration(value, textParameter);
+                break;
             case 104:
                 // "104;$c" → Reset Color Number $c. It is reset to the color specified by the corresponding X
                 // resource. Any number of c parameters may be given. These parameters correspond to the ANSI colors 0-7,
