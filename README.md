@@ -25,6 +25,25 @@ EXELYN_BOOTSTRAP_BASE_URL="https://github.com/EXELYN404/exelyn-shell/releases/do
 
 The APK is written to `exelyn-shell/build/outputs/apk/debug/`.
 
+## UI and Flyline
+
+- Permanent dark theme (Deep Slate / Catppuccin Mocha): `#0F111A` background, `#181825`
+  surfaces, cyan `#89DCEB` and purple `#CBA6F7` accents.
+- The session drawer, extra-keys bar, dialogs and settings use rounded surfaces, pill
+  buttons and a cyan ripple.
+- Default ANSI palette is Catppuccin Mocha; the renderer already supports 24-bit color.
+- OSC 133 / OSC 633 shell-integration markers are consumed cleanly. OSC 52 clipboard copy,
+  SGR mouse reporting and truecolor are supported.
+- Flyline v1.11.0 is bundled at `$PREFIX/lib/bash/libflyline.so` for `arm64-v8a` and
+  `armeabi-v7a`. `$PREFIX/etc/profile.d/exelyn-flyline.sh` loads it for interactive Bash and
+  sets the Exelyn prompt (git branch and last-command-duration widgets).
+- Input syntax highlighting, inline autosuggestions, auto-close brackets/quotes and fuzzy
+  history come from Flyline, so ANSI output from `vim`, `htop`, `git`, etc. is untouched.
+- For Nerd Font glyphs, place a Nerd Font at `~/.exelyn/font.ttf`. The default prompt uses
+  standard Unicode (`❯`, `─`) and works without one.
+- Rebuild Flyline with `scripts/build_flyline_android.sh --from-source --ndk "$ANDROID_NDK_HOME"`
+  (or fetch the official prebuilt Android libraries with the same script).
+
 ## How the bundled userland runs at the new package path
 
 The prebuilt userland archives were compiled for a different application prefix. The
