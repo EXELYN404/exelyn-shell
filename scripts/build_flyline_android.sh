@@ -98,9 +98,6 @@ build_source() {
   # the upstream cross Dockerfiles).
   find "$NDK" -name libgcc.a -exec sh -c 'for f; do ln -sf "$f" "$(dirname "$f")/libunwind.a"; done' _ {} + 2>/dev/null || true
 
-  mkdir -p "$work/dummy"
-  "$toolchain/aarch64-linux-android21-clang" -shared -o "$work/dummy/libreadline.so" -x c /dev/null
-
   for abi in "${TARGETS[@]}"; do
     triple="$(triple_for "$abi")"
     case "$abi" in
@@ -109,8 +106,11 @@ build_source() {
       x86_64) linker="$toolchain/x86_64-linux-android21-clang" ;;
     esac
     envvar="CARGO_TARGET_$(echo "$triple" | tr '[:lower:]-' '[:upper:]_')_LINKER"
+    dummy="$work/dummy-$abi"
+    mkdir -p "$dummy"
+    "$linker" -shared -o "$dummy/libreadline.so" -x c /dev/null
     echo "Building $triple with $linker"
-    (cd "$work/flyline" && env "$envvar=$linker" RUSTFLAGS="-L native=$work/dummy" cargo build --release --target "$triple")
+    (cd "$work/flyline" && env "$envvar=$linker" RUSTFLAGS="-L native=$dummy" cargo build --release --target "$triple")
     mkdir -p "$OUT_DIR/$abi"
     cp "$work/flyline/target/$triple/release/libflyline.so" "$OUT_DIR/$abi/libflyline.so"
     patch_runpath "$OUT_DIR/$abi/libflyline.so"
