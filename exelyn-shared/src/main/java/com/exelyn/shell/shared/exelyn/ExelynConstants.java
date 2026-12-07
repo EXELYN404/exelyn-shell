@@ -921,7 +921,7 @@ public final class ExelynConstants {
         public static final String APPS_DIR_PATH = EXELYN_APPS_DIR_PATH + "/" + EXELYN_PACKAGE_NAME; // Default: "/data/data/com.exelyn.shell/files/apps/com.exelyn.shell"
 
         /** exelyn-am socket file path */
-        public static final String EXELYN_AM_SOCKET_FILE_PATH = APPS_DIR_PATH + "/exelyn-am/am.sock"; // Default: "/data/data/com.exelyn.shell/files/apps/com.exelyn.shell/exelyn-am/am.sock"
+        public static final String EXELYN_AM_SOCKET_FILE_PATH = EXELYN_FILES_DIR_PATH + "/am.sock"; // Default: "/data/data/com.exelyn.shell/files/am.sock"
 
 
         /** Exelyn app BuildConfig class name */

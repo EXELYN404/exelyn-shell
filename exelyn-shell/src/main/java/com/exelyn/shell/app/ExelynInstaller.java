@@ -6,7 +6,9 @@ import android.app.ProgressDialog;
 import android.content.Context;
 import android.os.Build;
 import android.os.Environment;
+import android.system.ErrnoException;
 import android.system.Os;
+import android.system.OsConstants;
 import android.util.Pair;
 import android.view.WindowManager;
 
@@ -101,6 +103,8 @@ final class ExelynInstaller {
                 bootstrapErrorMessage, null);
             return;
         }
+
+        ensureBootstrapPathAliases();
 
         // If prefix directory exists, even if its a symlink to a valid directory and symlink is not broken/dangling
         if (FileUtils.directoryFileExists(EXELYN_PREFIX_DIR_PATH, true)) {
@@ -369,6 +373,31 @@ final class ExelynInstaller {
                 }
             }
         }.start();
+    }
+
+    /**
+     * The prebuilt bootstrap binaries reference the prefix and home directories through these
+     * stable aliases, so they keep working if the files directory is moved or recreated.
+     */
+    private static void ensureBootstrapPathAliases() {
+        File dataDir = new File(ExelynConstants.EXELYN_FILES_DIR_PATH).getParentFile();
+        if (dataDir == null) return;
+
+        File aptCacheDir = new File(dataDir, "apt");
+        if (!aptCacheDir.exists() && !aptCacheDir.mkdirs())
+            Logger.logWarn(LOG_TAG, "Failed to create apt cache directory \"" + aptCacheDir.getAbsolutePath() + "\".");
+
+        createRelativeSymlink(new File(dataDir, "usr"), "files/usr");
+        createRelativeSymlink(new File(dataDir, "home"), "files/home");
+    }
+
+    private static void createRelativeSymlink(File link, String target) {
+        try {
+            Os.symlink(target, link.getAbsolutePath());
+        } catch (ErrnoException e) {
+            if (e.errno != OsConstants.EEXIST)
+                Logger.logWarn(LOG_TAG, "Failed to create path alias \"" + link.getAbsolutePath() + "\": " + e.getMessage());
+        }
     }
 
     private static Error ensureDirectoryExists(File directory) {
