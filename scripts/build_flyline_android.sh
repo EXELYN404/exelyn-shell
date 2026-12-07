@@ -94,6 +94,22 @@ build_source() {
   git clone --depth 1 --branch "$FLYLINE_VERSION" https://github.com/HalFrgrd/flyline.git "$work/flyline"
   toolchain="$NDK/toolchains/llvm/prebuilt/linux-x86_64/bin"
 
+  # cc-rs (libmimalloc-sys) looks for unversioned clang wrappers; expose the
+  # NDK API-level wrappers under those names.
+  mkdir -p "$work/toolchain-bin"
+  for cc in aarch64-linux-android armv7a-linux-androideabi arm-linux-androideabi x86_64-linux-android; do
+    case "$cc" in
+      aarch64*) src="aarch64-linux-android21-clang" ;;
+      armv7a*|arm-*) src="armv7a-linux-androideabi21-clang" ;;
+      x86_64*) src="x86_64-linux-android21-clang" ;;
+    esac
+    ln -sf "$toolchain/$src" "$work/toolchain-bin/$cc-clang"
+    ln -sf "$toolchain/${src}++" "$work/toolchain-bin/$cc-clang++"
+    ln -sf "$toolchain/llvm-ar" "$work/toolchain-bin/$cc-ar"
+    ln -sf "$toolchain/llvm-ranlib" "$work/toolchain-bin/$cc-ranlib"
+  done
+  export PATH="$work/toolchain-bin:$toolchain:$PATH"
+
   # Rust Android targets expect libunwind.a next to libgcc.a (same workaround as
   # the upstream cross Dockerfiles).
   find "$NDK" -name libgcc.a -exec sh -c 'for f; do ln -sf "$f" "$(dirname "$f")/libunwind.a"; done' _ {} + 2>/dev/null || true
